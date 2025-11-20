@@ -66,6 +66,8 @@ public:
 
     Fraction operator/(const Fraction& other) const 
     {
+        if (other.numerator_ == 0)
+            throw std::invalid_argument("Division by zero fraction");
         return Fraction(numerator_ * other.denominator_, denominator_ * other.numerator_);
     }
 
@@ -101,7 +103,7 @@ public:
 };
 std::ostream& operator << (std::ostream& out, Fraction other)
 {
-    if (other.denominator_ < 0)
+    if (other.denominator_ == 1)
         out << -other.numerator_ << "/" << -other.denominator_;
     else
         out << other.numerator_ << "/" << other.denominator_;
